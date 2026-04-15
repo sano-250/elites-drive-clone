@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | EliteDrive Rwanda</title>
+    <style>
+        /* --- CSS3 STYLING (Consistent Identity) --- */
+        :root {
+            --primary-color: #0056b3;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --nav-bg: #2c3e50;
+            --card-bg: #f4f4f4;
+            --accent-blue: #3498db;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #dbeafe 100%);
+        }
+
+        body.dark-theme {
+            --bg-color: #1a1a1a;
+            --text-color: #f4f4f4;
+            --nav-bg: #000000;
+            --card-bg: #2d2d2d;
+            --bg-gradient: linear-gradient(135deg, #0f1720 0%, #1e293b 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            transition: 0.3s ease;
+        }
+
+        /* Navigation [cite: 46] */
+        header {
+            background-color: var(--nav-bg);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Responsive Gallery Grid  */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 40px 5%;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease; /* Transition  */
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1); /* Hover Effect  */
+        }
+
+        /* Modal / Lightbox Styling  */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            border: 5px solid white;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: rgba(0,0,0,0.4);
+            border: none;
+            padding: 16px 18px;
+            font-size: 2rem;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255,255,255,0.14);
+        }
+
+        .modal-nav.prev {
+            left: 20px;
+        }
+
+        .modal-nav.next {
+            right: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--nav-bg);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h2><a href="CAR RENT.HTML" style="color: inherit; text-decoration: none;">EliteDrive</a></h2></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ABOUT.HTML">About Us</a></li>
+                <li><a href="FLEET.HTML">Fleet</a></li>
+                <li><a href="GALLERY.HTML" style="color: var(--accent-blue);">Gallery</a></li>
+                <li><a href="CONTACT.HTML">Contact</a></li>
+                <li><button onclick="toggleTheme()">🌙 Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section style="text-align: center; padding-top: 40px;">
+            <h1>Our Fleet Gallery</h1>
+            <p>A glimpse of luxury and adventure in Rwanda.</p>
+        </section>
+
+        <div class="gallery-container">
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="CAR3.jpg" alt="SUV in the Wild">
+            </div>
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="XUP.JPG" alt="City Driving Kigali">
+            </div>
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="COMP1.JPG" alt="Luxury Sedan Profile">
+            </div>
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="CAR4.JPG" alt="Interior Comfort">
+            </div>
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="VE4.JPG" alt="Business Elite Class">
+            </div>
+            <div class="gallery-item" onclick="openModal(this)">
+                <img src="CAR2.JPG" alt="Off-Road Performance">
+            </div>
+        </div>
+
+        <div id="myModal" class="modal" onclick="closeModal(event)">
+            <span class="close-btn" onclick="closeModal(event)">&times;</span>
+            <button class="modal-nav prev" onclick="changeModalImage(-1, event)" aria-label="Previous photo">‹</button>
+            <img class="modal-content" id="modalImg">
+            <button class="modal-nav next" onclick="changeModalImage(1, event)" aria-label="Next photo">›</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EliteDrive Rwanda | Kigali-Rwanda</p>
+    </footer>
+
+    <script>
+        // Feature 1: Dark/Light Toggle [cite: 60]
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+        }
+
+        // Feature 2: Lightbox Modal Functionality 
+        const galleryImages = Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
+        let currentModalIndex = 0;
+
+        function openModal(element) {
+            const src = element.querySelector('img').src;
+            currentModalIndex = galleryImages.indexOf(src);
+            if (currentModalIndex === -1) currentModalIndex = 0;
+
+            const modal = document.getElementById("myModal");
+            const modalImg = document.getElementById("modalImg");
+            modal.style.display = "flex";
+            modalImg.src = galleryImages[currentModalIndex];
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.classList.contains('modal') || event.target.classList.contains('close-btn')) {
+                document.getElementById("myModal").style.display = "none";
+            }
+        }
+
+        function changeModalImage(direction, event) {
+            event.stopPropagation();
+            currentModalIndex = (currentModalIndex + direction + galleryImages.length) % galleryImages.length;
+            document.getElementById('modalImg').src = galleryImages[currentModalIndex];
+        }
+
+        function isModalOpen() {
+            return document.getElementById('myModal').style.display === 'flex';
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (!isModalOpen()) return;
+
+            if (event.key === 'ArrowRight') {
+                changeModalImage(1, event);
+            } else if (event.key === 'ArrowLeft') {
+                changeModalImage(-1, event);
+            } else if (event.key === 'Escape') {
+                closeModal(event);
+            }
+        });
+    </script>
+</body>
+</html>

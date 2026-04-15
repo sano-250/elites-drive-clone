@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteDrive Rwanda | Car Rental Service</title>
+    <style>
+        /* --- CSS3 STYLING [cite: 42] --- */
+        :root {
+            --primary-color: #0056b3;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --nav-bg: #2c3e50;
+            --card-bg: #f4f4f4;
+            --bg-gradient: linear-gradient(135deg, #f7f1e1 0%, #ffd3b6 100%);
+        }
+
+        /* Dark Mode variables  */
+        body.dark-theme {
+            --bg-color: #1a1a1a;
+            --text-color: #f4f4f4;
+            --nav-bg: #000000;
+            --card-bg: #2d2d2d;
+            --bg-gradient: linear-gradient(135deg, #0f1720 0%, #2b2f36 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        /* Header & Navigation [cite: 33, 46] */
+        header {
+            background-color: var(--nav-bg);
+            color: white;
+            padding: 0.5rem 4%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .header-bottom {
+            width: 100%;
+            margin-top: 0.35rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .header-clock {
+            font-size: 0.85rem;
+            color: #ffffff;
+            padding: 0.25rem 0.7rem;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #3498db; /* Hover effect [cite: 51] */
+        }
+
+        /* Hamburger Menu  */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+        }
+
+        .hero-slider .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            pointer-events: none;
+        }
+
+        .hero-slider .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .hero-slider .slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45));
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .slide-content h1 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin: 0 0 1rem;
+        }
+
+        .slide-content p {
+            font-size: 1.1rem;
+            max-width: 720px;
+        }
+
+        .slider-controls,
+        .slider-dots {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .slider-controls {
+            bottom: 20px;
+        }
+
+        .slider-controls button {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid white;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .slider-controls button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .slider-dots {
+            bottom: 70px;
+        }
+
+        .slider-dots button {
+            width: 2px;
+            height: 8px;
+            border-radius: 80%;
+            border: 1px solid white;
+            background: transparent;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .slider-dots button.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* Grid Layout for Fleet [cite: 49] */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 50px 5%;
+        }
+
+        .car-card {
+            background: var(--card-bg);
+            padding: 0;
+            border-radius: 12px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.14);
+        }
+
+        .car-card img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            height: 200px;
+        }
+
+        .car-card .card-body {
+            padding: 20px;
+        }
+
+        .car-card h3 {
+            margin: 0 0 10px;
+        }
+
+        .car-card p {
+            margin: 0 0 20px;
+            color: #555;
+        }
+
+        .car-card button {
+            width: auto;
+            margin-top: 10px;
+        }
+
+        /* Form Styling [cite: 62] */
+        .contact-section {
+            padding: 50px 5%;
+            max-width: 600px;
+            margin: auto;
+            background: #FF7F50;
+            border-radius: 18px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .contact-section:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 46px rgba(0,0,0,0.22);
+            background: #ff8f67;
+        }
+
+        .contact-section h2,
+        .contact-section p,
+        .contact-section label {
+            color: white;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        /* Responsive Design [cite: 44] */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Hidden for hamburger menu logic */
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: var(--nav-bg);
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--nav-bg);
+            color: white;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="logo"><h2><a href="CAR RENT.HTML">EliteDrive</a></h2></div>
+            <nav>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="ABOUT.HTML">About</a></li>
+                    <li><a href="FLEET.HTML">Fleet</a></li>
+                    <li><a href="GALLERY.HTML">Gallery</a></li>
+                    <li><a href="CONTACT.HTML">Contact</a></li>
+                    <li><button onclick="toggleTheme()" id="theme-btn">🌙 Mode</button></li>
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <div class="header-clock" id="current-time" aria-live="polite">--:--:--</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-slider" aria-label="Image slideshow of featured rental vehicles">
+            <div class="slide active" style="background-image: url('VE3.JPG');">
+                <div class="slide-content">
+                    <h1>Premium Car Rentals in Rwanda</h1>
+                    <p>Reliable vehicles for your business or tourism needs.</p>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('CITY.JPG');">
+                <div class="slide-content">
+                    <h1>Comfort for Every Journey</h1>
+                    <p>Luxury sedans and family-friendly SUVs with expert service.</p>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('1.JPG');">
+                <div class="slide-content">
+                    <h1>Explore Rwanda with Confidence</h1>
+                    <p>Flexible rentals, easy booking, and vehicles built for local roads.</p>
+                </div>
+            </div>
+
+            <div class="slider-controls">
+                <button onclick="prevSlide()" aria-label="Previous slide">Previous</button>
+                <button onclick="nextSlide()" aria-label="Next slide">Next</button>
+            </div>
+            <div class="slider-dots">
+                <button class="active" aria-label="Slide 1" onclick="setSlide(0)"></button>
+                <button aria-label="Slide 2" onclick="setSlide(1)"></button>
+                <button aria-label="Slide 3" onclick="setSlide(2)"></button>
+            </div>
+        </section>
+
+        <section class="fleet-grid">
+            <article class="car-card">
+                <img src="PAGE.JPG" alt="Luxury SUV">
+                <div class="card-body">
+                    <h3>Luxury SUV</h3>
+                    <p>Ideal for off-road adventures and group tours.</p>
+                    <button><a href="FLEET.HTML" style="text-decoration: none; color: inherit;">BOOK NOW</a></button>
+                </div>
+            </article>
+            <article class="car-card">
+                <img src="CITY.JPG" alt="Executive Sedan">
+                <div class="card-body">
+                    <h3>Executive Sedan</h3>
+                    <p>Perfect for business meetings in Kigali.</p>
+                    <button><a href="FLEET.HTML" style="text-decoration: none; color: inherit;">BOOK NOW</a></button>
+                </div>
+            </article>
+            <article class="car-card">
+                <img src="CAR4.JPG" alt="Compact Car">
+                <div class="card-body">
+                    <h3>Compact Car</h3>
+                    <p>Efficient and easy to park for city driving.</p>
+                    <button><a href="FLEET.HTML" style="text-decoration: none; color: inherit;">BOOK NOW</a></button>
+                </div>
+            </article>
+        </section>
+
+        <section class="contact-section">
+            <h2>Book Your Ride</h2>
+            <form id="bookingForm" onsubmit="return validateForm(event)">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <select id="carType" required>
+                    <option value="">Select Type of Car</option>
+                    <option value="Luxury SUV">Luxury SUV</option>
+                    <option value="Executive Sedan">Executive Sedan</option>
+                    <option value="Compact Car">Compact Car</option>
+                    <option value="Convertible">Convertible</option>
+                </select>
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="Cash">Cash</option>
+                </select>
+                <input type="text" id="location" placeholder="Pickup Location" required>
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate" required>
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate" required>
+                <textarea id="message" rows="4" placeholder="Special Requests"></textarea>
+                <button type="submit">Submit Booking</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EliteDrive Rwanda | Kigali-Rwanda</p>
+    </footer>
+
+    <script>
+        // 1. Hamburger Menu Toggle 
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        // 2. Dark/Light Mode Toggle 
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const btn = document.getElementById('theme-btn');
+            btn.innerText = document.body.classList.contains('dark-theme') ? "☀️ Light" : "🌙 Dark";
+        }
+
+        // 3. Hero Slider Logic
+        const slides = document.querySelectorAll('.hero-slider .slide');
+        const dots = document.querySelectorAll('.slider-dots button');
+        let currentSlide = 0;
+        let slideTimer;
+        const slideInterval = 6000;
+
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+            resetSliderTimer();
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+            resetSliderTimer();
+        }
+
+        function setSlide(index) {
+            showSlide(index);
+            resetSliderTimer();
+        }
+
+        function resetSliderTimer() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(() => showSlide(currentSlide + 1), slideInterval);
+        }
+
+        function updateCurrentTime() {
+            const timeElement = document.getElementById('current-time');
+            if (!timeElement) return;
+            const now = new Date();
+            const formattedTime = now.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            timeElement.textContent = formattedTime;
+        }
+
+        window.addEventListener('load', () => {
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            slideTimer = setInterval(() => showSlide(currentSlide + 1), slideInterval);
+        });
+
+        // 4. Form Validation 
+        function validateForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const carType = document.getElementById('carType').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const location = document.getElementById('location').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            if (name.length < 3) {
+                alert("Please enter a valid name.");
+                return false;
+            }
+
+            if (!email.includes("@")) {
+                alert("Please enter a valid email address.");
+                return false;
+            }
+
+            if (!carType) {
+                alert("Please select the type of car.");
+                return false;
+            }
+
+            if (!paymentMethod) {
+                alert("Please select a payment method.");
+                return false;
+            }
+
+            if (!location || location.trim().length < 3) {
+                alert("Please enter a valid pickup location.");
+                return false;
+            }
+
+            if (!startDate) {
+                alert("Please select a start date.");
+                return false;
+            }
+
+            if (!endDate) {
+                alert("Please select an end date.");
+                return false;
+            }
+
+            if (new Date(endDate) < new Date(startDate)) {
+                alert("End date must be the same or after the start date.");
+                return false;
+            }
+
+            alert("Thank you, " + name + "! Your booking request has been sent.");
+            document.getElementById('bookingForm').reset();
+            return true;
+        }
+    </script>
+</body>
+</html>
